@@ -531,31 +531,8 @@
         function submitWhatsAppBooking(e) {
             e.preventDefault();
             const name = document.getElementById('bName').value;
-            const phone = document.getElementById('bPhone').value;
-            const date = document.getElementById('bDate').value;
-            const msg = document.getElementById('bMsg').value;
-            
-        // تحديد اللغة الحالية في الموقع (عربي أو إنجليزي)
-    var currentLang = document.documentElement.lang || 'ar';
-    var text = "";
-
-    if (currentLang === 'en') {
-        text = "New appointment request at Well Smile Dental Clinic:\n" +
-               "- Name: " + name + "\n" +
-               "- Mobile: " + phone + "\n" +
-               "- Preferred Date: " + date + "\n" +
-               "- Preferred Time (4 PM to 10 PM): " + btime + "\n" +
-               "- Notes: " + (notes || "None");
-    } else {
-        text = "حجز موعد جديد في عيادة Well Smile Dental Clinic:\n" +
-               "- الاسم: " + name + "\n" +
-               "- رقم الموبايل: " + phone + "\n" +
-               "- التاريخ المفضل: " + date + "\n" +
-               "- الوقت المفضل (من 4 لـ 10 مساءً): " + btime + "\n" +
-               "- ملاحظات: " + (notes || "لا يوجد");
-    }
-
-    window.open(`https://wa.me/201009556798?text=${encodeURIComponent(text)}`, '_blank');
-    </script>
+        const text = `مرحباً دكتور محمود ودكتورة رنا، أرغب في حجز موعد بعيادة Well Smile:%0A- الاسم: ${name}%0A- الموبايل: ${phone}%0A- التاريخ المفضل: ${date}%0A- ملاحظات: ${msg || 'لا يوجد'}`;
+            window.open(`https://wa.me/201009556798?text=${text}`, '_blank');
+        }
 </body>
 </html>

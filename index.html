@@ -108,6 +108,51 @@
         }
         .doctor-photo-frame img { width: 100%; height: auto; display: block; object-fit: cover; }
 
+        /* تصميم معرض الصور الجديد (Slider) */
+        .slider-container {
+            position: relative;
+            max-width: 100%;
+            margin: 25px 0;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid var(--gold);
+            background: var(--bg-card);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .slides {
+            display: flex;
+            transition: transform 0.4s ease-in-out;
+        }
+        .slide {
+            min-width: 100%;
+            box-sizing: border-box;
+        }
+        .slide img {
+            width: 100%;
+            height: auto;
+            display: block;
+            max-height: 480px;
+            object-fit: contain;
+            background: #000;
+        }
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(0, 0, 0, 0.6);
+            color: white;
+            border: none;
+            padding: 12px 16px;
+            cursor: pointer;
+            font-size: 18px;
+            border-radius: 50%;
+            transition: background 0.3s;
+            z-index: 10;
+        }
+        .slider-btn:hover { background-color: var(--gold); color: #0b0b0b; }
+        .slider-prev { left: 12px; }
+        .slider-next { right: 12px; }
+
         .stats-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 35px; }
         .stat-card {
             background: var(--bg-card); border: 1px solid var(--border);
@@ -288,8 +333,17 @@
         </div>
 
         <div class="doctor-photo-frame">
-            <!-- كود مرن جداً يقرأ الصورة سواء كانت doctor أو doctor.jpg أو doctor.png -->
             <img src="doctor" alt="Dr. Mahmoud Adly & Dr. Rana Ragab" onerror="this.onerror=null; this.src='doctor.jpg'; onerror=function(){this.src='doctor.png';};">
+        </div>
+
+        <!-- معرض الصور (Slider) المدمج بالسواب والأسهم -->
+        <div class="slider-container" id="caseSlider">
+            <div class="slides" id="slideTrack">
+                <div class="slide"><img src="1.jpg" alt="Case 1"></div>
+                <div class="slide"><img src="2.jpg" alt="Case 2"></div>
+            </div>
+            <button class="slider-btn slider-prev" onclick="moveSlide(-1)">&#10094;</button>
+            <button class="slider-btn slider-next" onclick="moveSlide(1)">&#10095;</button>
         </div>
 
         <div class="stats-row">
@@ -456,15 +510,15 @@
             <p class="footer-desc" data-en="Your trusted partner for comprehensive dental care in Nasr City, Cairo. We're committed to creating beautiful, healthy smiles." data-ar="شريكك الموثوق للرعاية الشاملة للأسنان في مدينة نصر، القاهرة. ملتزمون بصناعة ابتسامات صحية وجميلة.">Your trusted partner for comprehensive dental care in Nasr City, Cairo. We're committed to creating beautiful, healthy smiles.</p>
 
             <div class="social-circles">
-       <a href="https://www.facebook.com/share/1CQAjChUPD/?mibextid=wwXIfr" target="_blank" style="background: #1877F2; width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 4px 6px rgba(0,0,0,0.2);">
-        <span style="color: white; font-weight: bold; font-family: Arial; font-size: 20px;">f</span>
-    </a>
-    <a href="https://www.instagram.com/wellsmilecenters?evik=NDc3yjFpOGFuW5&utm_source=qr" target="_blank" style="background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 4px 6px rgba(0,0,0,0.2);">
-        <span style="color: white; font-weight: bold; font-family: Arial; font-size: 16px;">IG</span>
-    </a>
-    <a href="https://www.tiktok.com/@dr.mahmoudadly" target="_blank" style="background: #000000; border: 1px solid #444; width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 4px 6px rgba(0,0,0,0.2);">
-        <span style="color: white; font-weight: bold; font-family: Arial; font-size: 15px;">TT</span>
-    </a>
+                <a href="https://www.facebook.com/share/1CQAjChUPD/?mibextid=wwXIfr" target="_blank" style="background: #1877F2; width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 4px 6px rgba(0,0,0,0.2);">
+                    <span style="color: white; font-weight: bold; font-family: Arial; font-size: 20px;">f</span>
+                </a>
+                <a href="https://www.instagram.com/wellsmilecenters?evik=NDc3yjFpOGFuW5&utm_source=qr" target="_blank" style="background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 4px 6px rgba(0,0,0,0.2);">
+                    <span style="color: white; font-weight: bold; font-family: Arial; font-size: 16px;">IG</span>
+                </a>
+                <a href="https://www.tiktok.com/@dr.mahmoudadly" target="_blank" style="background: #000000; border: 1px solid #444; width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 4px 6px rgba(0,0,0,0.2);">
+                    <span style="color: white; font-weight: bold; font-family: Arial; font-size: 15px;">TT</span>
+                </a>
             </div>
 
             <div class="footer-heading" data-en="Quick Links" data-ar="روابط سريعة">Quick Links</div>
@@ -473,58 +527,62 @@
                 <li><a href="#services" data-en="Services" data-ar="الخدمات">Services</a></li>
                 <li><a href="#booking" data-en="Booking" data-ar="الحجز">Booking</a></li>
             </ul>
-
-            <div class="footer-heading" data-en="Contact Us" data-ar="تواصل معنا">Contact Us</div>
-            <div class="footer-contact-item">
-                <span class="ico">📞</span>
-                <div>
-                    <span dir="ltr">+20 100 955 6798</span>
-                    <small data-en="Call or WhatsApp" data-ar="اتصال أو واتساب">Call or WhatsApp</small>
-                </div>
-            </div>
-            <div class="footer-contact-item">
-                <span class="ico">📍</span>
-                <div>
-                    <span data-en="EMC Mall, 2nd Floor, Clinic 217, Nasr City, Cairo, Egypt" data-ar="المول الطبي المصري EMC، الدور التاني، عيادة 217، مدينة نصر، القاهرة">Egyptian Medical Center (EMC), 2nd Floor, Clinic 217, Nasr City, Cairo, Egypt</span>
-                    <small><a href="https://www.google.com/maps/search/?api=1&query=Well+Smile+Dental+Clinic+Nasr+City+Cairo" target="_blank" style="color:var(--gold); text-decoration:none;" data-en="Click for directions" data-ar="اضغط للوصول عبر الخريطة">Click for directions</a></small>
-                </div>
-            </div>
-
-            <div class="copyright">
-                © 2026 Well Smile Dental Clinic Centers. All rights reserved.
-            </div>
         </div>
     </footer>
 
-    <div class="floating-stack">
-        <a href="tel:+201009556798" class="fab fab-phone" title="Call">📞</a>
-        <a href="https://wa.me/201009556798" target="_blank" class="fab fab-wa" title="WhatsApp">💬</a>
-    </div>
-
+    <!-- سكربت التحكم في حركة السلايدر والسواب -->
     <script>
+        let currentIndex = 0;
+        const track = document.getElementById('slideTrack');
+        const totalSlides = document.querySelectorAll('.slide').length;
+
+        function moveSlide(direction) {
+            currentIndex += direction;
+            if (currentIndex < 0) {
+                currentIndex = totalSlides - 1;
+            } else if (currentIndex >= totalSlides) {
+                currentIndex = 0;
+            }
+            track.style.transform = `translateX(-${currentIndex * 100}%)`;
+        }
+
+        // دعم السحب (Swipe) للشاشات اللمسية والموبايل
+        let touchStartX = 0;
+        let touchEndX = 0;
+        const slider = document.getElementById('caseSlider');
+
+        slider.addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+
+        slider.addEventListener('touchend', e => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            if (touchEndX < touchStartX - 50) {
+                moveSlide(1); // سحب لليسار -> الصورة التالية
+            }
+            if (touchEndX > touchStartX + 50) {
+                moveSlide(-1); // سحب لليمين -> الصورة السابقة
+            }
+        }
+
+        // سكربت اللغة والمنيو القديم
         function toggleMenu() {
             document.getElementById('navMenu').classList.toggle('open');
         }
 
         function switchLang(lang) {
-            const html = document.documentElement;
-            const btnEn = document.getElementById('btn-en');
-            const btnAr = document.getElementById('btn-ar');
+            document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+            document.getElementById('btn-ar').classList.toggle('active', lang === 'ar');
+            document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+            document.documentElement.setAttribute('lang', lang);
             
-            if (lang === 'ar') {
-                html.setAttribute('lang', 'ar');
-                html.setAttribute('dir', 'rtl');
-                btnAr.classList.add('active');
-                btnEn.classList.remove('active');
-            } else {
-                html.setAttribute('lang', 'en');
-                html.setAttribute('dir', 'ltr');
-                btnEn.classList.add('active');
-                btnAr.classList.remove('active');
-            }
-
             document.querySelectorAll('[data-en]').forEach(el => {
-                el.innerHTML = el.getAttribute('data-' + lang);
+                const text = el.getAttribute(`data-${lang}`);
+                if (text) el.innerHTML = text;
             });
         }
 
@@ -535,7 +593,7 @@
             const date = document.getElementById('bDate').value;
             const msg = document.getElementById('bMsg').value;
             
-            const text = `مرحباً دكتور محمود ودكتورة رنا، أرغب في حجز موعد بعيادة Well Smile:%0A- الاسم: ${name}%0A- الموبايل: ${phone}%0A- التاريخ المفضل: ${date}%0A- ملاحظات: ${msg || 'لا يوجد'}`;
+            const text = `حجز موعد جديد في عيادة Well Smile%0Aالاسم: ${name}%0Aالموبايل: ${phone}%0Aالتاريخ المفضل: ${date}%0Aملاحظات: ${msg}`;
             window.open(`https://wa.me/201009556798?text=${text}`, '_blank');
         }
     </script>

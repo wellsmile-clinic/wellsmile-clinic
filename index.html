@@ -108,7 +108,7 @@
         }
         .doctor-photo-frame img { width: 100%; height: auto; display: block; object-fit: cover; }
 
-        /* تصميم معرض الصور الثابت بغض النظر عن اتجاه اللغة */
+        /* تصميم السلايدر المحسّن للموبايل والشاشات */
         .slider-container {
             position: relative;
             max-width: 100%;
@@ -118,7 +118,7 @@
             border: 1px solid var(--gold);
             background: var(--bg-card);
             box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            direction: ltr !important; /* تثبيت اتجاه السلايدر دائماً إنجليزي لمنع أي لخبطة بالعربي */
+            direction: ltr !important;
         }
         .slides {
             display: flex;
@@ -127,8 +127,9 @@
         }
         .slide {
             min-width: 100%;
+            width: 100%;
+            flex: 0 0 100%;
             box-sizing: border-box;
-            flex-shrink: 0;
         }
         .slide img {
             width: 100%;
@@ -322,7 +323,7 @@
             <img src="doctor" alt="Dr. Mahmoud Adly & Dr. Rana Ragab" onerror="this.onerror=null; this.src='doctor.jpg'; onerror=function(){this.src='doctor.png';};">
         </div>
 
-        <!-- معرض الصور (Slider) المحسّن والثابت اتجاهه -->
+        <!-- معرض الصور (Slider) بعد ضبط المقاسات للموبايل -->
         <div class="slider-container" id="caseSlider">
             <div class="slides" id="slideTrack">
                 <div class="slide">
@@ -520,7 +521,7 @@
         </div>
     </footer>
 
-    <!-- سكربت السلايدر الثابت والتفاعل -->
+    <!-- سكربت التحكم الثابت -->
     <script>
         let currentIndex = 0;
         const track = document.getElementById('slideTrack');
@@ -581,7 +582,7 @@
             const name = document.getElementById('bName').value;
             const phone = document.getElementById('bPhone').value;
             const date = document.getElementById('bDate').value;
-            const msg = document.getElementById('bMsg').value;
+            const msg = document.getElementById('bMsg.value');
             
             const text = `حجز موعد جديد في عيادة Well Smile%0Aالاسم: ${name}%0Aالموبايل: ${phone}%0Aالتاريخ المفضل: ${date}%0Aملاحظات: ${msg}`;
             window.open(`https://wa.me/201009556798?text=${text}`, '_blank');

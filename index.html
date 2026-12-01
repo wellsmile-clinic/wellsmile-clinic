@@ -531,8 +531,13 @@
         function submitWhatsAppBooking(e) {
             e.preventDefault();
             const name = document.getElementById('bName').value;
-        const text = `مرحباً دكتور محمود ودكتورة رنا، أرغب في حجز موعد بعيادة Well Smile:%0A- الاسم: ${name}%0A- الموبايل: ${phone}%0A- التاريخ المفضل: ${date}%0A- ملاحظات: ${msg || 'لا يوجد'}`;
+            const phone = document.getElementById('bPhone').value;
+            const date = document.getElementById('bDate').value;
+            const msg = document.getElementById('bMsg').value;
+            
+            const text = `مرحباً دكتور محمود ودكتورة رنا، أرغب في حجز موعد بعيادة Well Smile:%0A- الاسم: ${name}%0A- الموبايل: ${phone}%0A- التاريخ المفضل: ${date}%0A- ملاحظات: ${msg || 'لا يوجد'}`;
             window.open(`https://wa.me/201009556798?text=${text}`, '_blank');
         }
+    </script>
 </body>
 </html>

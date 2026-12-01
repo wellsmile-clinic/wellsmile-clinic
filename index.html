@@ -108,7 +108,7 @@
         }
         .doctor-photo-frame img { width: 100%; height: auto; display: block; object-fit: cover; }
 
-        /* تصميم معرض الصور الجديد (Slider) */
+        /* تصميم معرض الصور (Slider) بالأسماء الصحيحة EXACT */
         .slider-container {
             position: relative;
             max-width: 100%;
@@ -336,11 +336,15 @@
             <img src="doctor" alt="Dr. Mahmoud Adly & Dr. Rana Ragab" onerror="this.onerror=null; this.src='doctor.jpg'; onerror=function(){this.src='doctor.png';};">
         </div>
 
-        <!-- معرض الصور (Slider) المدمج بالسواب والأسهم -->
+        <!-- معرض الصور (Slider) بالأسماء الصحيحة المطابقة لجيت هب تماماً -->
         <div class="slider-container" id="caseSlider">
             <div class="slides" id="slideTrack">
-                <div class="slide"><img src="1.jpg" alt="Case 1"></div>
-                <div class="slide"><img src="2.jpg" alt="Case 2"></div>
+                <div class="slide">
+                    <img src="1 JPG.jpg" alt="Case 1">
+                </div>
+                <div class="slide">
+                    <img src="2 JPG.jpg" alt="Case 2">
+                </div>
             </div>
             <button class="slider-btn slider-prev" onclick="moveSlide(-1)">&#10094;</button>
             <button class="slider-btn slider-next" onclick="moveSlide(1)">&#10095;</button>
@@ -588,7 +592,7 @@
 
         function submitWhatsAppBooking(e) {
             e.preventDefault();
-            const name = document.getElementById('bName').value;
+            .const name = document.getElementById('bName').value;
             const phone = document.getElementById('bPhone').value;
             const date = document.getElementById('bDate').value;
             const msg = document.getElementById('bMsg').value;
